@@ -48,7 +48,7 @@ const certGroups=[
  ['AAAI — Student Projects Exhibition 2026','Faculty of Computers and Information Technology','aaai-exhibition.pdf'],
  ['ICPC Launch Day — Organizing Contribution','Faculty of Computers and Information Technology','icpc-launch.pdf'],
  ['Huawei & Enactus — Launch Events','Innovation University · two separate events','huawei-enactus.pdf'],
- ['FCIT Orientation Day','Faculty of Computers and Information Technology','orientation.pdf'],
+ ['FCIT Orientation Day — previous participation','Faculty of Computers and Information Technology','orientation.pdf'],
  ['IEEE Membership — Egypt Section','2026 · membership card held privately',null]
  ]},
  {title:'Professional development',items:[['Career Camp — Entrepreneurship','CREATIVA / ITIDA / TIEC / KAAF · 14 hours','career-camp.pdf']]}
@@ -75,7 +75,7 @@ function openDialog(html){body.innerHTML=html;dialog.showModal();dialog.scrollTo
 document.addEventListener('click',e=>{
  const project=e.target.closest('[data-project]');
  if(project){const p=projects.find(x=>x.id===project.dataset.project);openDialog('<p class="eyebrow">'+esc(p.kind)+'</p><h2 id="dialog-title">'+esc(p.name)+'</h2><p>'+esc(p.context)+'</p>'+leadVisual(p)+'<h3>Challenge</h3><p>'+esc(p.challenge)+'</p><h3>My contribution</h3><p>'+esc(p.contribution)+'</p><h3>Scope &amp; results</h3><p>'+esc(p.scope)+'</p>'+moreVisuals(p)+'<div class="tags">'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+(p.repo?'<a class="button primary" href="'+p.repo+'" target="_blank" rel="noopener">View source on GitHub</a>':'')+(p.certificate?'<a class="button outline" href="'+p.certificate+'" target="_blank" rel="noopener">View certificate</a>':'')+(p.evidence?'<a class="button outline" href="'+p.evidence+'" target="_blank" rel="noopener">View participation certificate</a>':''));return}
- const creative=e.target.closest('[data-image]');if(creative){openDialog('<p class="eyebrow">Selected creative work</p><h2 id="dialog-title">'+esc(creative.dataset.caption)+'</h2><img class="img-view" src="'+creative.dataset.image+'" alt="'+esc(creative.dataset.caption)+'">');return}
+ const creative=e.target.closest('[data-image]');if(creative){openDialog('<p class="eyebrow">'+(creative.dataset.photo?'Event documentation':'Selected creative work')+'</p><h2 id="dialog-title">'+esc(creative.dataset.caption)+'</h2><img class="img-view" src="'+creative.dataset.image+'" alt="'+esc(creative.dataset.caption)+'">');return}
  const filter=e.target.closest('[data-filter]');if(filter){document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===filter)));document.querySelectorAll('.project').forEach(c=>c.hidden=filter.dataset.filter!=='all'&&!c.dataset.categories.split(' ').includes(filter.dataset.filter));}
 });
 $('.close-dialog').addEventListener('click',()=>dialog.close());

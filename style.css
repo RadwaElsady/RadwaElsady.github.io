@@ -40,3 +40,31 @@ dialog{background:#242026;color:var(--ink);border:1px solid #7d5363;padding:0;wi
 .cycle-arrow{font-size:24px;line-height:1;color:#c496a4}
 .cycle-center{text-align:center;color:#d9a9ba;font-size:12px;line-height:1.2}
 @media(max-width:720px){.project-visual.screenshot{padding:10px;height:auto;min-height:160px;aspect-ratio:1.8}.project-visual.screenshot img{height:100%;max-height:255px}.project-figure{margin:15px 0 20px}.project-figure figcaption{font-size:14px}}
+
+/* Current-semester activity documentation */
+.activity-section{margin-top:56px;border-top:1px solid var(--line);padding-top:32px;scroll-margin-top:14px}
+.activity-heading{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:22px}
+.activity-heading h3{font:400 39px/1.05 Display,Georgia,serif;color:var(--ink);letter-spacing:-.025em}
+.activity-heading p{font-size:14px}
+.activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.activity-card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.activity-visual{height:240px;display:flex;align-items:stretch;justify-content:center;gap:1px;background:#151417;overflow:hidden;border-bottom:1px solid var(--line)}
+.activity-visual button{background:transparent;border:0;padding:0;min-width:0;flex:1;display:block;overflow:hidden}
+.activity-visual button:focus-visible{outline-offset:-4px}
+.activity-visual img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.activity-visual button:hover img{transform:scale(1.02)}
+.orientation-visual button:first-child{flex:.77}
+.orientation-visual button:last-child{flex:1.23}
+.orientation-visual button:last-child img{object-fit:cover;object-position:center}
+.msi-visual img{object-fit:contain}
+.tep-visual{padding:12px}
+.pump-visual img{object-fit:contain}
+.activity-copy{padding:24px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
+.activity-meta{font:12px/1.5 Mono,monospace;text-transform:uppercase;color:var(--accent);margin-bottom:9px}
+.activity-copy h4{font:400 33px/1.05 Display,Georgia,serif;color:var(--ink);letter-spacing:-.025em;margin:0 0 9px}
+.activity-role{font-size:14px;font-weight:700;color:var(--soft);margin-bottom:8px}
+.activity-copy>p:not(.activity-meta):not(.activity-role){font-size:15px;line-height:1.55;margin-bottom:18px}
+.activity-link{font-size:14px;color:var(--accent);margin-top:auto;text-decoration:underline;text-underline-offset:4px}
+.activity-link:hover{color:var(--ink)}
+.activity-case{margin-top:10px}
+@media(max-width:720px){.activity-section{margin-top:40px;padding-top:24px}.activity-heading{display:block}.activity-heading p{margin-top:8px}.activity-heading h3{font-size:34px}.activity-grid{grid-template-columns:1fr;gap:12px}.activity-visual{height:210px}.activity-copy{padding:20px}.activity-copy h4{font-size:30px}}
