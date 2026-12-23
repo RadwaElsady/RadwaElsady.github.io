@@ -41,7 +41,7 @@ const certGroups=[
  ]},
  {title:'Leadership, participation & recognition',items:[
  ['IEEE IU × MSI — Certificate of Appreciation','IEEE IU Student Branch / FCIT','ieee-msi.pdf'],
- ['TEP 2026 — Certificate of Appreciation','IEEE IU Student Branch','ieee-tep.pdf'],
+ ['STEP 2026 — Certificate of Appreciation','IEEE IU Student Branch','ieee-tep.pdf'],
  ['Student Forum — Organizing Committee','Innovation University','student-forum.pdf'],
  ['Admissions 2025–2026','Innovation University','admissions-2025.pdf'],
  ['Admissions 2026–2027','Innovation University','admissions-2026.pdf'],
