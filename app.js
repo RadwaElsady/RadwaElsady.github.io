@@ -64,7 +64,16 @@ function diagram(type){
  }
  return '<div class="diagram"><div class="route-art"><span>Driver symptoms</span><b>→</b><span>Rules</span><b>→</b><span>Suggestions</span></div><div class="diag-caption" style="position:absolute;bottom:12px">Conceptual workflow</div></div>';
 }
-const card=(p)=>'<article class="project '+(p.image?'':'text-only')+'" data-id="'+p.id+'" data-categories="'+p.category.join(' ')+'"><div class="project-visual '+(p.visual||'')+'">'+(p.image?'<img src="'+p.image+'" alt="'+esc(p.name)+' project preview" loading="lazy">':diagram(p.art))+'</div><div class="project-content"><div class="project-meta"><span>'+esc(p.kind)+'</span><span>'+esc(p.date)+'</span></div><h3>'+esc(p.name)+'</h3><p class="project-desc">'+esc(p.desc)+'</p><div class="tags">'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><div class="project-footer"><button class="text-button" data-project="'+p.id+'">View case study</button>'+(p.repo?'<a href="'+p.repo+'" target="_blank" rel="noopener">GitHub</a>':'<span style="color:var(--muted);font-size:13px">Project showcase</span>')+'</div></div></article>';
+const projectHighlights={
+ regex:'15 basic tests · 1,270 bounded checks passed',
+ pump:'Cairo Water Week 2026 · Hackathon prototype',
+ impact:'1 direct, 9 indirect dependents · 8 tests recommended',
+ auto:'Bilingual vehicle-assistance prototype · SRS & UML',
+ advisor:'FCIT project exhibition · Certificate of appreciation',
+ uniguide:'Four search algorithms · Explainable route traces',
+ deadlock:'Interactive resource-allocation simulation'
+};
+const card=(p)=>'<article class="project '+(p.image?'':'text-only')+'" data-id="'+p.id+'" data-categories="'+p.category.join(' ')+'"><button type="button" class="project-visual '+(p.visual||'')+'" data-project="'+p.id+'" aria-label="Open '+esc(p.name)+' case study">'+(p.image?'<img src="'+p.image+'" alt="'+esc(p.name)+' project preview" loading="lazy">':diagram(p.art))+'<span class="project-open" aria-hidden="true">↗</span></button><div class="project-content"><div class="project-meta"><span>'+esc(p.kind)+'</span><span>'+esc(p.date)+'</span></div><h3>'+esc(p.name)+'</h3><p class="project-desc">'+esc(p.desc)+'</p><p class="project-highlight">'+esc(projectHighlights[p.id])+'</p><div class="tags">'+p.tags.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><div class="project-footer"><button type="button" class="text-button" data-project="'+p.id+'">View case study <span aria-hidden="true">↗</span></button>'+(p.repo?'<a href="'+p.repo+'" target="_blank" rel="noopener">GitHub ↗</a>':'<span class="project-evidence-label">Project documentation</span>')+'</div></div></article>';
 $('#projects').innerHTML=projects.map(card).join('');
 $('#cert-list').innerHTML=certGroups.map(g=>'<details '+(g.open?'open':'')+' '+(g.id?'id="'+g.id+'"':'')+'><summary>'+esc(g.title)+'</summary>'+g.items.map(v=>'<div class="cert-row"><strong>'+esc(v[0])+'</strong><small>'+esc(v[1])+'</small>'+(v[2]?'<a href="assets/certificates/'+v[2]+'" target="_blank" rel="noopener" aria-label="View certificate: '+esc(v[0])+'">View PDF</a>':'<span></span>')+'</div>').join('')+'</details>').join('');
 const dialog=$('#work-dialog'),body=$('#dialog-body');
